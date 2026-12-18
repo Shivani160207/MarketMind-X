@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MarketMind X | Marketing Intelligence</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">M</div><div><strong>MarketMind <span>X</span></strong><small>Marketing intelligence</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav active" data-page="overviewPage">▦ <span>Overview</span></button>
+    <button class="nav" data-page="campaignsPage">◫ <span>Campaigns</span></button>
+    <button class="nav" data-page="audiencePage">◎ <span>Audience & devices</span></button>
+    <button class="nav" data-page="comparisonPage">⇄ <span>Comparisons</span></button>
+    <button class="nav" data-page="chatPage">✧ <span>AI Assistant</span></button>
+    <div class="sidebar-foot"><i></i> Read-only intelligence</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">MARKETING INTELLIGENCE PLATFORM</div><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><label class="date-label">REPORTING CUTOFF <input id="asOf" type="date"></label><button id="refreshButton" class="button secondary">↻ Refresh</button><button id="resetButton" class="button secondary" hidden>New conversation</button></div></header>
+
+    <section id="overviewPage" class="page">
+      <div class="page-intro"><div><h2>Performance overview</h2><p>Evidence-backed historical marketing performance across your selected campaigns.</p></div><div><select id="overviewCampaigns" multiple aria-label="Filter campaigns"></select><small>Ctrl / Cmd-click to select campaigns</small></div></div>
+      <div id="kpiGrid" class="kpi-grid"><div class="loading">Loading verified metrics…</div></div>
+      <div class="grid-two"><article class="panel"><div class="panel-head"><div><h3>Campaign performance</h3><p>Historical impressions and clicks</p></div></div><div id="campaignChart" class="bar-chart"></div></article><article class="panel"><div class="panel-head"><div><h3>Spend by campaign</h3><p>Observed delivery spend (USD)</p></div></div><div id="spendChart" class="bar-chart"></div></article></div>
+      <article class="panel"><div class="panel-head"><div><h3>Campaign snapshot</h3><p>Per-campaign metrics with evidence status</p></div></div><div class="table-wrap"><table><thead><tr><th>Campaign</th><th>Impressions</th><th>Clicks</th><th>Spend</th><th>CTR</th><th>Qualifying outcomes</th><th>Evidence</th></tr></thead><tbody id="campaignTable"></tbody></table></div></article>
+      <p id="overviewLimitations" class="notice"></p>
+    </section>
+
+    <section id="campaignsPage" class="page" hidden>
+      <div class="page-intro"><div><h2>Campaign analytics</h2><p>Compare campaign performance using the existing validated comparison engine.</p></div></div>
+      <article class="panel filter-panel"><label>Campaigns (2–10)<select id="analyticsCampaigns" multiple size="6"></select></label><label>Objective<select id="analyticsObjective"><option value="">Use recorded objective</option><option value="cost_per_outcome">Cost per outcome</option><option value="max_confirmed_outcomes">Confirmed outcomes</option><option value="net_value">Net value</option></select></label><button id="loadAnalytics" class="button primary">Compare selected</button></article>
+      <div id="analyticsResults" class="results"></div>
+    </section>
+
+    <section id="audiencePage" class="page" hidden>
+      <div class="page-intro"><div><h2>Audience & device insights</h2><p>Breakdowns of observed delivery by the dimensions recorded in campaign scopes.</p></div><select id="dimensionSelect"><option value="region">Region</option><option value="country">Country</option><option value="audience">Audience</option><option value="device">Device</option><option value="os">Operating system</option><option value="platform">Platform</option><option value="channel">Channel</option><option value="language">Language</option><option value="age_band">Age band</option></select></div>
+      <article class="panel"><div class="panel-head"><div><h3 id="breakdownTitle">Delivery breakdown</h3><p>Impressions, clicks, spend and click-through rate</p></div></div><div class="table-wrap"><table><thead><tr><th>Segment</th><th>Impressions</th><th>Clicks</th><th>Spend</th><th>CTR</th><th>Delivery records</th></tr></thead><tbody id="breakdownTable"></tbody></table></div><p class="notice">Outcome attribution is intentionally excluded from these mixed-segment aggregates where qualifying-event definitions may differ.</p></article>
+    </section>
+
+    <section id="comparisonPage" class="page" hidden>
+      <div class="page-intro"><div><h2>Campaign & advertisement comparisons</h2><p>Descriptive comparisons; no causal or future-performance claims.</p></div></div>
+      <article class="panel filter-panel"><h3>Compare campaigns</h3><label>Campaigns (2–10)<select id="compareCampaigns" multiple size="6"></select></label><label>Objective<select id="compareObjective"><option value="">Use recorded objective</option><option value="cost_per_outcome">Cost per outcome</option><option value="max_confirmed_outcomes">Confirmed outcomes</option><option value="net_value">Net value</option></select></label><button id="runCampaignComparison" class="button primary">Compare campaigns</button></article>
+      <article class="panel filter-panel"><h3>Compare advertisements</h3><label>Campaign<select id="adCampaign"></select></label><label>Advertisements (select at least 2)<select id="adSelection" multiple size="6"></select></label><button id="runAdComparison" class="button primary">Compare advertisements</button></article>
+      <div id="comparisonResults" class="results"></div>
+    </section>
+
+    <section id="chatPage" class="page chat-page" hidden>
+      <div class="chat-welcome" id="welcomePanel"><div class="welcome-mark">✧</div><div class="eyebrow">YOUR MARKETING DATA ASSISTANT</div><h2>Turn marketing data into<br><span>better decisions.</span></h2><p>Ask about allocations, campaigns, advertisements, evidence and budget scenarios.</p><div class="suggestions"><button data-question="Explain the allocation for case 36">Explain case 36 allocation</button><button data-question="Compare campaigns campaign_01 and campaign_02">Compare two campaigns</button><button data-question="How much budget is unallocated?">Check unallocated budget</button><button data-question="Show the technology summary">Explore technology stack</button></div></div>
+      <div id="chatArea" class="chat-area" aria-live="polite"></div>
+      <div class="composer"><textarea id="messageInput" rows="2" maxlength="4000" placeholder="Ask MarketMind X anything…"></textarea><div class="composer-foot"><div class="voice-controls"><button id="micButton" class="button secondary" type="button">🎙 Mic</button><button id="speakButton" class="button secondary" type="button">Voice: OFF</button><span id="voiceStatus">Voice ready</span></div><button id="sendButton" class="button primary">Send ↑</button></div></div>
+    </section>
+    <footer>MarketMind X <span>·</span> Read-only analytics <span>·</span> Reporting cutoff: <b id="footerCutoff">—</b></footer>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script><script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>

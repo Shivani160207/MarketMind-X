@@ -1,0 +1,35 @@
+MARKETMIND X DASHBOARD IMPLEMENTATION
+
+Files in this package map to the repository as follows:
+  code/dashboard_service.py       NEW FILE
+  code/web_app.py                 REPLACE EXISTING FILE
+  code/templates/index.html       REPLACE EXISTING FILE
+  code/static/js/app.js           REPLACE EXISTING FILE
+  code/static/css/style.css       REPLACE EXISTING FILE
+  code/tests/test_dashboard_service.py  NEW FILE
+
+IMPORTANT
+- Make a backup of the existing five replaceable files before copying.
+- Do not modify main.py, optimizer.py, evaluator files, datasets, or root output.csv.
+- The dashboard is read-only and reuses the existing EvidenceRepository and analytics engine.
+- Existing comparison routes and chat routes remain available.
+- The new audience/device breakdowns intentionally show delivery metrics only; they do not infer outcomes across different qualifying-event definitions.
+
+WINDOWS POWERSHELL (run from repository root)
+
+1. Extract this ZIP to a temporary folder.
+2. Copy the files into the paths listed above, preserving folders.
+3. Run:
+   .\.venv\Scripts\python.exe -m py_compile .\code\dashboard_service.py .\code\web_app.py
+   .\.venv\Scripts\python.exe -m unittest discover -s .\code\tests -v
+4. Start the app:
+   .\.venv\Scripts\python.exe .\code\web_app.py
+5. Open:
+   http://127.0.0.1:5000
+
+The application requires OPENAI_API_KEY in the environment for the AI Assistant, as before.
+
+If you use a virtual environment without the existing dependencies:
+   .\.venv\Scripts\python.exe -m pip install -r .\code\requirements.txt
+
+Chart bars are rendered locally with CSS; no chart package is required. Marked and DOMPurify are loaded from their public CDN URLs for safe Markdown display. Voice input requires a supported browser such as Chrome or Edge; speech output uses browser speech synthesis.
